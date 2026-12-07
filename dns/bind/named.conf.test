@@ -1,0 +1,12 @@
+options {
+    directory "/var/cache/bind";
+    listen-on port 5353 { 127.0.0.1; };
+    listen-on-v6 { none; };
+    allow-query { 127.0.0.1; };
+    recursion no;
+};
+
+zone "example.test" {
+    type master;
+    file "/tmp/db.example.test.tampered";
+};

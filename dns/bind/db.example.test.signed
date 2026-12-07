@@ -1,0 +1,118 @@
+; File written on Sun Dec  6 03:29:35 2026
+; dnssec-signzone version 9.20.31-1-Debian
+example.test.		86400	IN SOA	ns1.example.test. admin.example.test. (
+					2026120602 ; serial
+					3600       ; refresh (1 hour)
+					1800       ; retry (30 minutes)
+					604800     ; expire (1 week)
+					86400      ; minimum (1 day)
+					)
+			86400	RRSIG	SOA 13 2 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					scxqE3ua3/VuBJrS+OoU3kFLfyshnotv1Y8f
+					JQAsep62EI9NwNpJP/v8TZdB/nq0pw24U+wj
+					mzZHCeBysNxJrg== )
+			86400	NS	ns1.example.test.
+			86400	RRSIG	NS 13 2 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					tG3cmiQln0Z85I1J+UVtugqb4pG54rNz8hDJ
+					u4ejXLCMh7pkzplSlZip08W7XL7SewVEILWJ
+					lI5vFfhwlBNhpg== )
+			86400	A	192.168.56.101
+			86400	RRSIG	A 13 2 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					Q5ZDTZ9auDhna1vUEUXF4YtaCVAacccbKj0J
+					Zf9OQvbiKIZtViTcW+X1HLnRG0XIMwrSEm30
+					fbxsDIQr8cFB/A== )
+			86400	MX	10 mail.example.test.
+			86400	RRSIG	MX 13 2 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					KUDZy0Czo6zPRRcmUcT1cHXJJpYkSvFt2o7f
+					scELZfpgis78+vxFcoONwQmVdAt9LjU62Nh7
+					aud8fmdZCmdoHg== )
+			86400	NSEC	blog.example.test. A NS SOA MX RRSIG NSEC DNSKEY
+			86400	RRSIG	NSEC 13 2 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					CETQsyxci1OhjCUZOpdaHcTDAINmxagpNbQ0
+					Bf2ML5Bxl3yPvsDBAYIS374AtsMH18oADdjS
+					dE588F/znEvdWQ== )
+			86400	DNSKEY	256 3 13 (
+					52HhPzUxwhyWovHeECnsBm9576LXvqIzTN45
+					lvlXtjp/HkUEJIFysMhedD8BPhNGo5Agm5Uz
+					HLzze1wsY4fNPQ==
+					) ; ZSK; alg = ECDSAP256SHA256 ; key id = 64195
+			86400	DNSKEY	257 3 13 (
+					AWO0WZuQIZgKeJXZL8UQhTYUjxv0zKS/Abxv
+					VcYK9+0wz41nutMal08x69l4ju/vNAf/appv
+					ssRt11yE4sScYQ==
+					) ; KSK; alg = ECDSAP256SHA256 ; key id = 59049
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20270105072935 20261206072935 59049 example.test.
+					LcCQ4Ihq7jgQ3uQRnK0hskcw33o7wwYI4VeL
+					h1OtNgsPj68G5xWWM6ytKjcd5ZljhvD1mGQi
+					aRD/d93aBgCL2Q== )
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					SfqpKkivN7uubFpFf7akMo+H/6de0NkZ6JY2
+					oPPIKnC9t21s4du+r3G9C8xctIDanEbwM0U0
+					gzMNIyhS5zrV7g== )
+blog.example.test.	86400	IN CNAME www.example.test.
+			86400	RRSIG	CNAME 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					5M8kN6gPyr9ULyaRAbtZf7PGUk0WvrNnnQUT
+					sFTFI0mlwt3wNW4ybXg5gfgZkmwLfuGDscvx
+					EPbxdoeDb9xhtw== )
+			86400	NSEC	ipv6.example.test. CNAME RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					bVQG9MH4HxgFZBaWXdscHt7fHtJYGMYFzCOz
+					hK5kzI1NMcu57qARROVDHGCx0HCfjLRdkBrX
+					o1/EZSp0XkbWTQ== )
+ipv6.example.test.	86400	IN AAAA	2001:db8::10
+			86400	RRSIG	AAAA 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					khyGJ6h6MdaKPj5NEzw3jEslGEd6iAOFwtYQ
+					OlAfjekarN84emwYz5FVrfyDgOoQCLTt4Ao7
+					7CreecZwO5X61g== )
+			86400	NSEC	mail.example.test. AAAA RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					jlpliHQ0XPGDGpluyzdVhUqTeohD74RUtGQA
+					ZOBkI+vkemOek5q17ZM4TmnUnnJljLHL6Zre
+					TyPfnKwDTddgMA== )
+mail.example.test.	86400	IN A	192.168.56.105
+			86400	RRSIG	A 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					F5kZZWR/wg6pr2W6lKx5daWMZ+gYNvixQaxJ
+					ue6MJcS461ysNL6IZaJA22Dmdc/pAsFjAoYR
+					GieppZ/U0k93lg== )
+			86400	NSEC	ns1.example.test. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					mKAbrEzWVRv48CGntAa/IN7vWx5XQFwKK29P
+					j8iAF/LhvtUibwJd5VLUQYWmNVqkHGwtQsRa
+					Qujdz0Yjzv4Agg== )
+ns1.example.test.	86400	IN A	192.168.56.107
+			86400	RRSIG	A 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					jZG3igtCyq7fQXHsXo6a7B/us+qaFhd34/0U
+					5COzLVUf1fm5G9jEAY7AWvKw0Kr7XXyVhtC3
+					U8V5ELd2r7o2Vw== )
+			86400	NSEC	www.example.test. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					iwRpQaoN3gSnSLm2Kbl5tJ+2kXce3nWC1AD2
+					EG1W0hXNxDUvH7WwZCUk6L8qDgyGPH0dX7d3
+					zpME6UD+w1GZKw== )
+www.example.test.	86400	IN A	192.168.56.101
+			86400	RRSIG	A 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					+w+qWGBEV0OSloVih4haV3wjdtyAj7HLreQQ
+					aLkarClwaV/3toEcjuXdmzWVbRHzCpS80pYg
+					zqX+AStGSE/EJw== )
+			86400	NSEC	example.test. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270105072935 20261206072935 64195 example.test.
+					2sPnOroTlp1d8AQT72cvN8R8Nq6ZF9xxWTVT
+					w0dDhu98v/4Yb1UBKbh151opspkr6WLTz6pb
+					oY8IWvKQH8b6Eg== )
